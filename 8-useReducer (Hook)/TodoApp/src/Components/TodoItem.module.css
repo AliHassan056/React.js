@@ -1,0 +1,41 @@
+.parentDiv{
+    text-align: left;
+}
+.paragraph{
+    display: inline-block;
+    text-align: left;
+    
+}
+
+.completedParagraph{
+    display: inline-block;
+    text-align: left;
+    text-decoration: line-through;
+}
+
+.input{
+    display: inline-block;
+    margin-right: 13px;
+     text-decoration: line-through;
+}
+
+.completedInput{
+    display: inline-block;
+    margin-right: 13px;
+    text-decoration: line-through;
+}
+.deleteBtn{
+    margin-top: 19px;
+    float: right;
+    background-color: transparent;
+    border: none;
+    color: red;
+    transition: .3s;
+}
+
+.deleteBtn:hover{
+    background-color: rgb(236, 234, 234);
+    border: none;
+    border-radius: 30px;
+    
+}

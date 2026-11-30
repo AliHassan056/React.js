@@ -1,0 +1,9 @@
+.TodoItem{
+    background-color: palegoldenrod;
+    font-size: small;
+    width: 300px;
+    max-width: 600px;
+    border-radius: 15px;
+    margin: 10px;
+    padding:3px;
+}

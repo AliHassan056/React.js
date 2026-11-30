@@ -1,0 +1,30 @@
+.parentDiv{
+    margin: 10px;
+}
+
+.button,
+.input {
+    background-color: #E0E0E0;
+    color: black;
+    border: none;
+    border-radius: 0;
+    height: 28px;
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 4px 6px;
+    transition: .3s;
+    margin-right: 5px;
+}
+
+.button {
+    cursor: pointer;
+}
+
+.button:hover
+{
+    background-color: #adabab;
+}
+
+.input {
+    outline: none;
+}
