@@ -3,6 +3,7 @@ import { createContext, useReducer } from "react";
 export const PostsContext = createContext({
   postList: [],
   addPost: () => {},
+  addPosts: () => {},
   deletePost: () => {},
 });
 
@@ -13,6 +14,10 @@ const reducerFunction = (currentState, action) => {
       console.log([...currentState, action.payload]);
       return [...currentState, action.payload];
 
+    case "CREATE_MULTIPLE_POSTS":
+      console.log([...currentState, action.payload.posts]);
+      console.log(currentState)
+      return [...currentState, ...action.payload.posts];
     case "DELETE_POST":
       return currentState.filter((Post) => {
         return Post.id != action.payload.postId;
@@ -21,26 +26,22 @@ const reducerFunction = (currentState, action) => {
 };
 
 const PostsContextProvider = ({ children }) => {
-  const postList = [
-    {
-      id: "1",
-      title: "Something is Wrong",
-      description: "Hmm..",
-      tags: "video , video3 , mp4",
-    },
-    {
-      id: "2",
-      title: "I mean it.",
-      description: "Hmm.",
-      tags: "video , video3 , mp4",
-    },
-  ];
+  const postList = [];
   const [postListState, dispatch] = useReducer(reducerFunction, postList);
 
   const addPost = (postDetails) => {
     dispatch({
       type: "CREATE_POST",
       payload: { ...postDetails, id: crypto.randomUUID() },
+    });
+  };
+
+  const addPosts = (posts) => {
+    dispatch({
+      type: "CREATE_MULTIPLE_POSTS",
+      payload: {
+        posts,
+      },
     });
   };
 
@@ -55,7 +56,7 @@ const PostsContextProvider = ({ children }) => {
 
   return (
     <PostsContext.Provider
-      value={{ postList: postListState, addPost, deletePost }}
+      value={{ postList: postListState, addPost, deletePost, addPosts }}
     >
       {children}
     </PostsContext.Provider>

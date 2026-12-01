@@ -3,11 +3,14 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { useContext } from "react";
 import { MdDeleteOutline } from "react-icons/md";
 import { PostsContext } from "../Store/PostsContext";
+import { useEffect } from "react";
 export default function Post({ post }) {
   const postsContext = useContext(PostsContext);
   const handleDeletePost = (postId) => {
     postsContext.deletePost(postId)
   };
+
+
   return (
     <>
       <div className={styles.postDiv}>
@@ -25,10 +28,10 @@ export default function Post({ post }) {
                 <span className="visually-hidden">unread messages</span>
               </span>
             </h4>
-            <p className="card-text">{post.description}</p>
+            <p className="card-text">{post.body}</p>
             <p className="card-text">
               <b>TAGS : </b>
-              {post.tags}
+
             </p>
           </div>
         </section>

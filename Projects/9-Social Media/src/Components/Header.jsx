@@ -1,6 +1,7 @@
-export default function Header({ selectedTab, setSelectedTab }) {
+export default function Header({ selectedTab, setSelectedTab}) {
   const handleSelectedPost = (tab) => {
-    setSelectedTab(tab);
+
+      setSelectedTab(tab);
   };
   return (
     <>

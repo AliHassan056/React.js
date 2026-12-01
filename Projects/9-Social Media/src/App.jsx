@@ -9,8 +9,13 @@ import "./App.css";
 import { useEffect, useState } from "react";
 
 export default function App() {
-  const [selectedTab, setSelectedTab] = useState("Home");
-  const [previousTab, setPreviousTab] = useState("Home");
+  const [selectedTab, setSelectedTab] = useState(() => {
+    return localStorage.getItem('tab_name') || 'Home';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tab_name', selectedTab)
+  }, [selectedTab]);
 
   return (
     <>
@@ -20,8 +25,7 @@ export default function App() {
             <Header
               selectedTab={selectedTab}
               setSelectedTab={setSelectedTab}
-              previousTab={previousTab}
-              setPreviousTab={setPreviousTab}
+              
             ></Header>
             {selectedTab === "Home" ? (
               <PostList selectedTab={selectedTab}></PostList>
