@@ -1,0 +1,9 @@
+.createPostWrapper {
+    display: inline-block;
+    margin-top: 170px;
+    width: 600px;
+    background-color: rgb(252, 252, 252);
+    box-shadow: 1px 1px 5px 0.5px black;
+    padding: 60px;
+    border-radius: 10px;
+}
