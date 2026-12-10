@@ -7,10 +7,9 @@ import { useEffect } from "react";
 export default function Post({ post }) {
   const postsContext = useContext(PostsContext);
   const handleDeletePost = (postId) => {
-    postsContext.deletePost(postId)
+    postsContext.deletePost(postId);
   };
-
-
+  
   return (
     <>
       <div className={styles.postDiv}>
@@ -31,7 +30,6 @@ export default function Post({ post }) {
             <p className="card-text">{post.body}</p>
             <p className="card-text">
               <b>TAGS : </b>
-
             </p>
           </div>
         </section>

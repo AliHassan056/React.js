@@ -67,11 +67,13 @@ const PostsContextProvider = ({ children }) => {
       },
     });
   };
+    
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/posts/")
       .then((response) => response.json())
       .then((Bulkposts) => AddPosts(Bulkposts));
   }, []);
+   
   return (
     <PostsContext.Provider
       value={{ posts, AddPost, DeletePost, AddPosts, likePost }}
@@ -81,4 +83,9 @@ const PostsContextProvider = ({ children }) => {
   );
 };
 
+export const postLoader = () => {
+  return fetch("https://jsonplaceholder.typicode.com/posts/")
+    .then((response) => response.json())
+    .then((Bulkposts) => Bulkposts);
+};
 export default PostsContextProvider;

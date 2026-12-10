@@ -4,15 +4,20 @@ import "./index.css";
 import App from "./App.jsx";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router";
-import CreatePost from "./Components/CreatePost.jsx";
+import CreatePost, { createPostAction } from "./Components/CreatePost.jsx";
 import PostList from "./Components/PostList.jsx";
+import { postLoader } from "./Store/PostsContext.jsx";
 const router = createBrowserRouter([
   {
-    path: "/",  
+    path: "/",
     element: <App></App>,
     children: [
-      { path: "/", element: <PostList></PostList> },
-      { path: "/createPost", element: <CreatePost></CreatePost> },
+      { path: "/", element: <PostList></PostList>, loader: postLoader },
+      {
+        path: "/createPost",
+        element: <CreatePost></CreatePost>,
+        action: createPostAction,
+      },
     ],
   },
 ]);
